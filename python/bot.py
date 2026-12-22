@@ -170,7 +170,7 @@ class Bot:
         self.state["peak_equity"] = max(self.state["peak_equity"], equity)
         drawdown = 1 - equity / self.state["peak_equity"] if self.state["peak_equity"] else 0
         positions = {}
-        for item in api("/v1/positions", self.key).get("positions", []):
+        for item in api("/v1/positions", self.key).get("items", []):
             positions[str(item["symbol"])] = item
         print(now.isoformat(), "equity", round(equity, 2), "dd", round(drawdown, 4),
               "positions", list(positions), flush=True)
